@@ -26,7 +26,7 @@ export default function IntegrationOptionsSection() {
       ref={sectionRef}
       className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] mt-[30px] mb-[30px]"
     >
-      <div className="mx-auto max-w-[1240px] px-6 sm:px-8 ">
+      <div className="mx-auto max-w-[1240px] px-6 sm:px-8">
 
         {/* Heading */}
         <motion.div
@@ -37,7 +37,9 @@ export default function IntegrationOptionsSection() {
         >
           <h2 className="text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl md:text-5xl">
             Integration{" "}
-            <span className="bg-gradient-to-r from-subGradientText-from to-subGradientText-to bg-clip-text text-transparent">Options</span>
+            <span className="bg-gradient-to-r from-subGradientText-from to-subGradientText-to bg-clip-text text-transparent">
+              Options
+            </span>
           </h2>
         </motion.div>
 
@@ -52,6 +54,8 @@ export default function IntegrationOptionsSection() {
             className="h-full"
           >
             <WbCard
+              animatedBorder
+              borderAnimationDuration={4}
               width="100%"
               height="100%"
               borderRadius="28px"
@@ -90,6 +94,8 @@ export default function IntegrationOptionsSection() {
             className="h-full"
           >
             <WbCard
+              animatedBorder
+              borderAnimationDuration={4}
               width="100%"
               height="100%"
               borderRadius="28px"
@@ -131,11 +137,9 @@ export default function IntegrationOptionsSection() {
         >
           <InfoNotice
             isInView={isInView}
-            message="Connector availability, licensing, permissions and supported fields vary by account and configuration, so we confirm what is possible for your environment 
-during the Discover stage."
+            message="Connector availability, licensing, permissions and supported fields vary by account and configuration, so we confirm what is possible for your environment during the Discover stage."
           />
         </motion.div>
-
 
       </div>
     </section>

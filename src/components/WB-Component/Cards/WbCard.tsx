@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -8,71 +9,65 @@ import NavCTAButton from "../Buttons/CTA/NavCta";
 export interface WbCardProps {
   /** Optional icon rendered above the title */
   icon?: React.ReactNode;
-  /** Main category / badge title (default: "RT CDP") */
+
+  /** Main category / badge title */
   title?: React.ReactNode;
-  /** Custom CSS classes for the title element */
   titleClassName?: string;
-  /** Subtitle / headline (default: "Real-Time\nCDP") */
+
+  /** Subtitle / headline */
   subtitle?: React.ReactNode;
-  /** Body description content */
+
+  /** Body description */
   description?: React.ReactNode;
-  /** Custom CSS classes for the description element */
   descriptionClassName?: string;
-  /** Text for the CTA button (default: "Read More") */
+
+  /** CTA settings */
   buttonText?: string;
-  /** Target URL for button link */
   buttonHref?: string;
-  /** Click event handler for the button */
-  onButtonClick?: (e: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
-  /** Click event handler for the entire card */
+  onButtonClick?: (
+    e: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>
+  ) => void;
+
+  /** Card click */
   onCardClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
-  /** Toggle visibility of the CTA button (default: true) */
+
   showButton?: boolean;
-  /** Toggle visibility of top-right decorative dots (default: true) */
   showDots?: boolean;
-  /** Custom element to render in top-right corner (overrides default dots) */
   topRightContent?: React.ReactNode;
-  /** Custom icon for the button (default: ArrowRight) */
   buttonIcon?: React.ReactNode;
-  /** Custom card background color or gradient string (default: "#ffffff") */
+
   cardBackground?: string;
 
-  // --- Exact Card Dimension & Style Specs ---
-  /** Card width in px or CSS string (default: 400) */
+  /** Card dimensions */
   width?: string | number;
-  /** Card height in px or CSS string (default: 350) */
   height?: string | number;
-  /** Border radius in px or CSS string (default: "20px") */
   borderRadius?: string;
-  /** Angle rotation in degrees (default: 0) */
   angle?: number;
-  /** Opacity level (default: 1) */
   opacity?: number;
-  /** Internal layout gap between sections (default: "20px") */
+
+  /** Spacing */
   gap?: string;
-  /** Top padding (default: "30px") */
   paddingTop?: string;
-  /** Right padding (default: "40px") */
   paddingRight?: string;
-  /** Bottom padding (default: "30px") */
   paddingBottom?: string;
-  /** Left padding (default: "40px") */
   paddingLeft?: string;
-  /** Border stroke width (default: "3px") */
+
+  /** Border settings */
   borderWidth?: string;
-  /** Border color hex or CSS color (default: "#FF7B54") */
   borderColor?: string;
 
-  /** Extra class names for outer container */
+  /** Running border animation */
+  animatedBorder?: boolean;
+  borderAnimationDuration?: number;
+
+  /** Additional styling */
   className?: string;
-  /** Inline style overrides */
   style?: React.CSSProperties;
-  /** Optional children rendered inside card */
   children?: React.ReactNode;
 }
 
 /**
- * Top-Right Decorative 5-Dots Cluster matching the screenshot 1:1
+ * Top-right Decorative 5-Dots Cluster
  */
 function DecorativeDots() {
   return (
@@ -85,25 +80,22 @@ function DecorativeDots() {
       className="select-none pointer-events-none flex-shrink-0"
     >
       <defs>
-        <linearGradient id="orangeDotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient
+          id="orangeDotGrad"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="100%"
+        >
           <stop offset="0%" stopColor="#FF6800" />
           <stop offset="100%" stopColor="#FF3000" />
         </linearGradient>
       </defs>
 
-      {/* 1. Top-Left Large Sphere */}
       <circle cx="16" cy="14" r="10" fill="url(#orangeDotGrad)" />
-
-      {/* 2. Top-Right Small Circle */}
       <circle cx="56" cy="16" r="5.5" fill="url(#orangeDotGrad)" />
-
-      {/* 3. Center Circle */}
       <circle cx="38" cy="34" r="6" fill="url(#orangeDotGrad)" />
-
-      {/* 4. Bottom-Left Circle */}
       <circle cx="16" cy="46" r="5.5" fill="url(#orangeDotGrad)" />
-
-      {/* 5. Bottom-Right Circle */}
       <circle cx="60" cy="38" r="6" fill="url(#orangeDotGrad)" />
     </svg>
   );
@@ -113,6 +105,7 @@ export function WbCard({
   icon,
   title = "RT CDP",
   titleClassName,
+
   subtitle = title === "RT CDP" ? (
     <>
       Real-Time
@@ -120,12 +113,15 @@ export function WbCard({
       CDP
     </>
   ) : undefined,
+
   description = "Unify known andanonymous data into real-time customer profiles for activation across channels.",
   descriptionClassName,
+
   buttonText = "Read More",
   buttonHref,
   onButtonClick,
   onCardClick,
+
   showButton = true,
   showDots = true,
   topRightContent,
@@ -137,20 +133,28 @@ export function WbCard({
   borderRadius = "20px",
   angle = 0,
   opacity = 1,
+
   gap = "20px",
   paddingTop = "30px",
   paddingRight = "40px",
   paddingBottom = "30px",
   paddingLeft = "40px",
+
   borderWidth = "3px",
   borderColor = "#FF7B54",
+
+  animatedBorder = false,
+  borderAnimationDuration = 4,
 
   className = "",
   style = {},
   children,
 }: WbCardProps) {
-  const widthVal = typeof width === "number" ? `${width}px` : width;
-  const heightVal = typeof height === "number" ? `${height}px` : height;
+  const widthVal =
+    typeof width === "number" ? `${width}px` : width;
+
+  const heightVal =
+    typeof height === "number" ? `${height}px` : height;
 
   const ButtonContent = (
     <motion.div
@@ -161,19 +165,24 @@ export function WbCard({
         px-6 py-2.5 rounded-full
         bg-gradient-to-r from-[#FF6800] via-[#FF5000] to-[#FF3000]
         text-white font-medium text-sm sm:text-base tracking-wide
-        shadow-md shadow-[#FF3000]/20 hover:shadow-lg hover:shadow-[#FF3000]/35
+        shadow-md shadow-[#FF3000]/20
+        hover:shadow-lg hover:shadow-[#FF3000]/35
         transition-all duration-300 cursor-pointer select-none
       "
     >
       <span>{buttonText}</span>
+
       {buttonIcon || (
         <ArrowRight className="w-4 h-4 stroke-[2.5] transition-transform duration-300 group-hover:translate-x-1" />
       )}
     </motion.div>
   );
 
-  // Check if gradient border should be used (default or when borderColor is 'gradient' or default '#FF7B54')
-  const isGradientBorder = !borderColor || borderColor === "gradient" || borderColor === "#FF7B54";
+  // Original gradient border logic - unchanged
+  const isGradientBorder =
+    !borderColor ||
+    borderColor === "gradient" ||
+    borderColor === "#FF7B54";
 
   const innerBg = cardBackground
     ? cardBackground.includes("gradient")
@@ -198,38 +207,48 @@ export function WbCard({
   return (
     <motion.div
       initial={{ opacity: 0, y: 15 }}
-      whileInView={{ opacity: opacity, y: 0 }}
+      whileInView={{ opacity, y: 0 }}
       viewport={{ once: true }}
-      // whileHover={{ y: -4, boxShadow: "0 20px 40px -10px rgba(255, 79, 0, 0.18)" }}
       transition={{ duration: 0.3, ease: "easeOut" }}
       onClick={onCardClick}
-      style={{
-        width: widthVal,
-        maxWidth: "100%",
-        height: heightVal,
-        borderRadius,
-        transform: angle !== 0 ? `rotate(${angle}deg)` : undefined,
-        opacity,
-        gap,
-        paddingTop,
-        paddingRight,
-        paddingBottom,
-        paddingLeft,
-        boxShadow: "0 10px 30px -5px rgba(255, 80, 0, 0.07), 0 4px 15px rgba(0, 0, 0, 0.02)",
-        ...borderStyles,
-        ...style,
-      }}
+      style={
+        {
+          width: widthVal,
+          maxWidth: "100%",
+          height: heightVal,
+          borderRadius,
+          transform: angle !== 0 ? `rotate(${angle}deg)` : undefined,
+          opacity,
+          gap,
+          paddingTop,
+          paddingRight,
+          paddingBottom,
+          paddingLeft,
+
+          boxShadow:
+            "0 10px 30px -5px rgba(255, 80, 0, 0.07), 0 4px 15px rgba(0, 0, 0, 0.02)",
+
+          // Animation configuration
+          "--wb-running-width": borderWidth,
+          "--wb-running-duration": `${borderAnimationDuration}s`,
+
+          ...borderStyles,
+          ...style,
+        } as React.CSSProperties
+      }
       className={`
         relative bg-white flex flex-col justify-between overflow-hidden flex-shrink-0
         box-border transition-all duration-300
+        ${animatedBorder ? "wb-running-border" : ""}
         ${onCardClick ? "cursor-pointer" : ""}
         ${className}
       `}
     >
-      {/* 🔹 TOP SECTION: Title, Subtitle & Decorative Dots */}
+      {/* TOP SECTION */}
       <div className="flex items-start justify-between w-full gap-2">
         <div className="flex flex-col">
           {icon && <div className="mb-4 sm:mb-6">{icon}</div>}
+
           {title && (
             <h3
               className={
@@ -240,6 +259,7 @@ export function WbCard({
               {title}
             </h3>
           )}
+
           {subtitle && (
             <h4 className="text-black font-bold text-xl sm:text-[24px] leading-tight tracking-tight mt-3">
               {subtitle}
@@ -247,15 +267,17 @@ export function WbCard({
           )}
         </div>
 
-        {/* Right graphic/dots */}
+        {/* RIGHT GRAPHIC / DOTS */}
         {topRightContent ? (
-          <div className="flex-shrink-0">{topRightContent}</div>
+          <div className="flex-shrink-0">
+            {topRightContent}
+          </div>
         ) : (
           showDots && <DecorativeDots />
         )}
       </div>
 
-      {/* 🔹 MIDDLE SECTION: Description */}
+      {/* MIDDLE SECTION */}
       {description && (
         <p
           className={
@@ -269,7 +291,7 @@ export function WbCard({
 
       {children}
 
-      {/* 🔹 BOTTOM SECTION: Action Button */}
+      {/* BOTTOM SECTION */}
       {showButton && (
         <div className="flex items-center justify-start pt-1">
           {buttonHref ? (
