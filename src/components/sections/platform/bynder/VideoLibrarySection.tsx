@@ -39,7 +39,7 @@ export default function VideoLibrarySection() {
           initial={{ opacity: 0, y: 25 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mx-auto max-w-3xl text-center"
+          className="mx-auto max-w-4xl text-center"
         >
           <h2 className="text-4xl font-extrabold tracking-tight text-[#111111] sm:text-4xl md:text-5xl">
             Bynder Implementation{" "}
