@@ -39,7 +39,7 @@ export function ConsultationCTA({
   };
 
   return (
-    <section className="relative bg-[linear-gradient(182.02deg,#000000_1.7%,#FE3908_221.82%)] p-20 mt-[30px] mb-[30px]">
+    <section className="relative bg-[linear-gradient(182.02deg,#000000_1.7%,#FE3908_221.82%)] lg:p-20 px-6 py-5 mt-[30px] mb-[30px]">
       <div className="max-w-5xl mx-auto relative z-10 flex flex-col items-center gap-[10px]">
         {/* Heading */}
         <motion.h2
@@ -47,7 +47,7 @@ export function ConsultationCTA({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-extrabold tracking-tight text-white lg:leading-tight mb-4"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-[50px] text-center font-extrabold tracking-tight text-white lg:leading-tight mb-4"
         >
           {title}
         </motion.h2>

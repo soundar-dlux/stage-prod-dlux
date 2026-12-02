@@ -7,7 +7,7 @@ import OrangeGradientCircle from "@/src/components/WB-Component/Decorative/Orang
 
 export default function WhyDlux() {
   return (
-    <section className="relative isolate overflow-hidden bg-brand-white py-[30px]">
+    <section className="relative isolate overflow-hidden bg-brand-white mt-[30px] mb-[30px]">
 
       {/* Decorative Orange Blur Light */}
       <div

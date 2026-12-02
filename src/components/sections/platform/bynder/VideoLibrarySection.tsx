@@ -32,7 +32,7 @@ export default function VideoLibrarySection() {
   const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
 
   return (
-    <section ref={sectionRef} className="relative bg-white pt-[30px] pb-[30px]">
+    <section ref={sectionRef} className="relative bg-white mt-[30px] mb-[30px]">
       <div className="mx-auto max-w-[1240px] px-6 sm:px-8">
         {/* Header */}
         <motion.div
