@@ -39,7 +39,7 @@ export function ConsultationCTA({
   };
 
   return (
-    <section className="relative bg-[linear-gradient(182.02deg,#000000_1.7%,#FE3908_221.82%)] lg:p-20 px-6 py-5 mt-[30px] mb-[30px]">
+    <section className="relative bg-[linear-gradient(182.02deg,#000000_1.7%,#FE3908_221.82%)] lg:p-20 px-6 py-5 mt-[30px] mb-[60px]">
       <div className="max-w-5xl mx-auto relative z-10 flex flex-col items-center gap-[10px]">
         {/* Heading */}
         <motion.h2

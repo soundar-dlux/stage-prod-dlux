@@ -28,7 +28,7 @@ export default function HeroBanner({
   return (
 
     <section
-      className="relative isolate mb-[80px] overflow-hidden"
+      className="relative isolate mb-[60px] overflow-hidden"
       style={{
         background:
           "linear-gradient(176.3deg, #F7F7F7 86.02%, #FE3908 253.26%)",

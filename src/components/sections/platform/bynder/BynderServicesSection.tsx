@@ -37,7 +37,7 @@ const bynderProcessSteps: ProcessStep[] = [
 
 export default function BynderServicesSection() {
  return (
-  <section className="bg-brand-white mt-[30px] mb-[30px]">
+  <section className="bg-brand-white mt-[30px] mb-[60px]">
     <ServiceProcess
       highlightText="DLUX"
       title="+ Bynder Services"

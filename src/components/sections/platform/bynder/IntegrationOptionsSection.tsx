@@ -24,7 +24,7 @@ export default function IntegrationOptionsSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] mt-[30px] mb-[30px]"
+      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] mt-[30px] mb-[60px]"
     >
       <div className="mx-auto max-w-[1240px] px-6 sm:px-8">
 

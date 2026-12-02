@@ -66,7 +66,7 @@ export default function WhatYouGainSection() {
 
     <section
       ref={sectionRef}
-      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] mt-[60px] mb-[30px] "
+      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] mt-[60px] mb-[60px] "
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
