@@ -91,7 +91,6 @@ export default function Header() {
   return (
     <>
       <header className="fixed top-0 left-0 w-full z-50">
-        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
         <motion.div
           initial={false}
           animate={{
