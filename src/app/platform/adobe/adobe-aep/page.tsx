@@ -8,34 +8,34 @@ import { WhyChooseDluxSection } from "@/src/components/sections/platform/adobe/a
 import { AepCtaSection } from "@/src/components/sections/platform/adobe/adobe-aep/AepCtaSection";
 import { AepFaqSection } from "@/src/components/sections/platform/adobe/adobe-aep/AepFaqSection";
 
-// export const metadata: Metadata = {
-//     title: "Adobe Analytics | Enterprise Digital Experience Analytics",
-//     description:
-//         "Unify customer data, measure digital marketing performance, and optimize journeys with AI-powered insights that drive smarter decisions on Adobe Analytics.",
-//     keywords: [
-//         "Marketing analytics",
-//         "Product analytics",
-//         "Enterprise analytics platform",
-//         "Customer segmentation",
-//         "Web analytics",
-//         "Advanced analytics",
-//         "Analytics platform",
-//         "Customer engagement analytics",
-//         "Customer Journey Analytics",
-//         "Adobe Analytics overview",
-//     ],
-//     alternates: {
-//         canonical: "https://www.dluxtech.com/platform/adobe/adobe-analytics",
-//     },
-//     openGraph: {
-//         title: "Adobe Analytics | Enterprise Digital Experience Analytics",
-//         description:
-//             "Master your customer journey with an enterprise-grade Adobe Analytics implementation — real-time insights, AI, and clean data that turn analytics into revenue.",
-//         url: "https://www.dluxtech.com/platform/adobe/adobe-analytics",
-//         siteName: "DLUX",
-//         type: "website",
-//     },
-// };
+export const metadata: Metadata = {
+    title: "Adobe Experience Platform (AEP) Services & Implementation | DLUX Tech",
+    description:
+        "DLUX Tech, an Adobe Solution Partner, delivers AEP consulting and implementation. Unify customer data and personalise every journey in real time",
+    keywords: [
+        "Adobe Experience Platform",
+        "AEP implementation",
+        "AEP consulting",
+        "Adobe Solution Partner",
+        "Real-Time CDP",
+        "Adobe Journey Optimizer",
+        "Customer Journey Analytics",
+        "GenStudio",
+        "Adobe Experience Cloud",
+        "Adobe Customer Data Platform",
+        "AEP cost",
+        "AEP pricing",
+        "Customer Experience Platform",
+        "Data-driven personalization stack",
+        "RTCDP",
+        "CJA",
+        "AJO"
+    ],
+    alternates: {
+        canonical: "https://dluxtech.com/platform/adobe/aep",
+    },
+
+};
 
 export default function AdobeAnalytics() {
     return (

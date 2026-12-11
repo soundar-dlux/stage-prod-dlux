@@ -3,29 +3,51 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Play, ArrowRight, X, AlertCircle } from "lucide-react";
+import { Play, ArrowRight, X, AlertCircle, ExternalLink, Linkedin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import InfoNotice from "@/src/components/WB-Component/InfoNotice";
+import {
+  parseLinkedInVideo,
+  parseYouTubeVideo,
+  getSafeDirectVideoUrl,
+} from "@/src/lib/security/content-urls";
 
 interface VideoItem {
   id: string;
   title: string;
   linkText?: string;
+  /** Accepts a LinkedIn embed URL, LinkedIn post URL, full <iframe src="..."> snippet, YouTube/Vimeo URL, or HTTPS MP4 URL. */
   videoUrl: string;
-  videoType: "youtube" | "vimeo" | "mp4";
+  videoType?: "linkedin" | "youtube" | "vimeo" | "mp4";
   thumbnailUrl: string;
 }
 
-const CONTACT_HREF = "/contact"; // Verify against your actual route.
+type ResolvedVideoSource =
+  | {
+    kind: "linkedin";
+    embedUrl: string;
+    watchUrl: string;
+    isCompact: boolean;
+  }
+  | {
+    kind: "youtube" | "vimeo";
+    embedUrl: string;
+  }
+  | {
+    kind: "mp4";
+    mediaUrl: string;
+  };
+
+const CONTACT_HREF = "/contact-us";
 
 const videoItems: VideoItem[] = [
   {
     id: "boomi",
     title: "Integrating Bynder with Boomi",
     linkText: "Watch the video",
-    videoUrl: "", // Add the actual video URL.
-    videoType: "youtube",
+    videoUrl: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7513934746947629056?compact=1",
+    videoType: "linkedin",
     thumbnailUrl:
       "https://images.ctfassets.net/pj0maraabon4/6lAe2wFHdlXBXlNWWBMTX3/9edced075ecc8e7abf4efd78be3df4e4/Thumb_7_1.jpg",
   },
@@ -33,76 +55,115 @@ const videoItems: VideoItem[] = [
     id: "compliance-agent",
     title: "Implementing Bynder with the Brand Compliance Agent",
     linkText: "Watch the video",
-    videoUrl: "", // Add the actual video URL.
-    videoType: "youtube",
+    videoUrl: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7506374004857921537?compact=1",
+    videoType: "linkedin",
     thumbnailUrl:
       "https://images.ctfassets.net/pj0maraabon4/7yVRJ6hpudFnexILRFhoMl/e86d096aa94f9fd8d44b481fde3a8208/Thumb-Sri.png",
   },
 ];
 
-function getVideoEmbedUrl(video: VideoItem): string | null {
-  if (!video.videoUrl.trim()) return null;
+function extractIframeSrc(rawInput: string): string {
+  const trimmed = rawInput.trim();
+  if (!trimmed) return "";
+
+  // Support pasting the full LinkedIn <iframe> embed snippet directly
+  const iframeMatch = trimmed.match(/<iframe\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i);
+  if (iframeMatch?.[1]) {
+    return iframeMatch[1].replace(/&amp;/g, "&").trim();
+  }
+
+  return trimmed;
+}
+
+function resolveLinkedInSource(candidateUrl: string): ResolvedVideoSource | null {
+  const details = parseLinkedInVideo(candidateUrl);
+  if (!details) return null;
 
   try {
-    const url = new URL(video.videoUrl);
+    const parsed = new URL(candidateUrl);
+    const isCompact = parsed.searchParams.get("compact") === "1";
+    const isCollapsed = parsed.searchParams.get("collapsed") === "1";
 
-    if (video.videoType === "youtube") {
-      const allowedHosts = [
-        "youtube.com",
-        "www.youtube.com",
-        "youtu.be",
-        "www.youtube-nocookie.com",
-      ];
-
-      if (!allowedHosts.includes(url.hostname)) return null;
-
-      let videoId = "";
-
-      if (url.hostname === "youtu.be") {
-        videoId = url.pathname.split("/").filter(Boolean)[0] || "";
-      } else {
-        videoId =
-          url.searchParams.get("v") ||
-          url.pathname.split("/").filter(Boolean).pop() ||
-          "";
-      }
-
-      if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return null;
-
-      return `https://www.youtube-nocookie.com/embed/${videoId}`;
+    let embedUrl = details.embedUrl;
+    if (isCompact) {
+      embedUrl = `${details.embedUrl}?compact=1`;
+    } else if (isCollapsed) {
+      embedUrl = `${details.embedUrl}?collapsed=1`;
     }
 
-    if (video.videoType === "vimeo") {
-      if (
-        !["vimeo.com", "www.vimeo.com", "player.vimeo.com"].includes(
-          url.hostname
-        )
-      ) {
-        return null;
-      }
+    return {
+      kind: "linkedin",
+      embedUrl,
+      watchUrl: details.watchUrl,
+      isCompact,
+    };
+  } catch {
+    return {
+      kind: "linkedin",
+      embedUrl: details.embedUrl,
+      watchUrl: details.watchUrl,
+      isCompact: false,
+    };
+  }
+}
 
-      const videoId = url.pathname.split("/").filter(Boolean).pop();
-
-      if (!videoId || !/^\d+$/.test(videoId)) return null;
-
-      return `https://player.vimeo.com/video/${videoId}`;
+function resolveVimeoSource(candidateUrl: string): ResolvedVideoSource | null {
+  try {
+    const url = new URL(candidateUrl);
+    if (url.protocol !== "https:") return null;
+    if (!["vimeo.com", "www.vimeo.com", "player.vimeo.com"].includes(url.hostname)) {
+      return null;
     }
 
-    if (video.videoType === "mp4") {
-      if (
-        url.protocol !== "https:" ||
-        !url.pathname.toLowerCase().endsWith(".mp4")
-      ) {
-        return null;
-      }
+    const videoId = url.pathname.split("/").filter(Boolean).pop();
+    if (!videoId || !/^\d+$/.test(videoId)) return null;
 
-      return url.href;
-    }
-
-    return null;
+    return {
+      kind: "vimeo",
+      embedUrl: `https://player.vimeo.com/video/${videoId}?autoplay=1`,
+    };
   } catch {
     return null;
   }
+}
+
+function resolveVideoSource(video: VideoItem): ResolvedVideoSource | null {
+  const candidateUrl = extractIframeSrc(video.videoUrl);
+  if (!candidateUrl) return null;
+
+  if (video.videoType === "linkedin") {
+    return resolveLinkedInSource(candidateUrl);
+  }
+
+  if (video.videoType === "youtube") {
+    const yt = parseYouTubeVideo(candidateUrl, true);
+    if (yt) return { kind: "youtube", embedUrl: yt.embedUrl };
+  }
+
+  if (video.videoType === "vimeo") {
+    const vimeo = resolveVimeoSource(candidateUrl);
+    if (vimeo) return vimeo;
+  }
+
+  if (video.videoType === "mp4") {
+    const directUrl = getSafeDirectVideoUrl(candidateUrl);
+    if (directUrl) return { kind: "mp4", mediaUrl: directUrl };
+  }
+
+  // Fallback auto-detection so pasted LinkedIn/YouTube/Vimeo/MP4 links work even if videoType wasn't updated
+  const linkedIn = resolveLinkedInSource(candidateUrl);
+  if (linkedIn) return linkedIn;
+
+  const youtube = parseYouTubeVideo(candidateUrl, true);
+  if (youtube) return { kind: "youtube", embedUrl: youtube.embedUrl };
+
+  const vimeo = resolveVimeoSource(candidateUrl);
+  if (vimeo) return vimeo;
+
+  const directUrl = getSafeDirectVideoUrl(candidateUrl);
+  if (directUrl) return { kind: "mp4", mediaUrl: directUrl };
+
+  return null;
 }
 
 export default function VideoLibrarySection() {
@@ -118,9 +179,7 @@ export default function VideoLibrarySection() {
   const [failedThumbnails, setFailedThumbnails] = useState<string[]>([]);
   const [playbackError, setPlaybackError] = useState(false);
 
-  const activeVideoUrl = activeVideo
-    ? getVideoEmbedUrl(activeVideo)
-    : null;
+  const activeSource = activeVideo ? resolveVideoSource(activeVideo) : null;
 
   const closeModal = () => {
     setActiveVideo(null);
@@ -186,7 +245,7 @@ export default function VideoLibrarySection() {
         {/* Video Cards */}
         <div className="mt-12 grid grid-cols-1 gap-6 sm:mt-16 sm:gap-8 lg:grid-cols-2">
           {videoItems.map((video, index) => {
-            const hasValidUrl = Boolean(getVideoEmbedUrl(video));
+            const hasValidUrl = Boolean(resolveVideoSource(video));
 
             return (
               <motion.button
@@ -283,7 +342,7 @@ export default function VideoLibrarySection() {
             aria-modal="true"
             aria-labelledby="video-modal-title"
             tabIndex={-1}
-            className="relative w-full max-w-3xl rounded-2xl bg-white p-5 shadow-2xl outline-none sm:p-8"
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl outline-none sm:p-8"
             onClick={(event) => event.stopPropagation()}
           >
             {/* Close Button */}
@@ -305,13 +364,19 @@ export default function VideoLibrarySection() {
             </h3>
 
             {/* Video Player */}
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
-
-              {activeVideoUrl && !playbackError ? (
-                activeVideo.videoType === "mp4" ? (
+            <div
+              className={`relative w-full overflow-hidden rounded-xl ${activeSource?.kind === "linkedin"
+                  ? activeSource.isCompact
+                    ? "h-[415px] bg-black"
+                    : "h-[460px] bg-white sm:h-[540px]"
+                  : "aspect-video bg-black"
+                }`}
+            >
+              {activeSource && !playbackError ? (
+                activeSource.kind === "mp4" ? (
                   <video
                     key={activeVideo.id}
-                    src={activeVideoUrl}
+                    src={activeSource.mediaUrl}
                     controls
                     autoPlay
                     playsInline
@@ -324,9 +389,10 @@ export default function VideoLibrarySection() {
                 ) : (
                   <iframe
                     key={activeVideo.id}
-                    src={`${activeVideoUrl}?autoplay=1`}
+                    src={activeSource.embedUrl}
                     title={activeVideo.title}
-                    className="h-full w-full"
+                    scrolling="no"
+                    className="h-full w-full overflow-hidden border-0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
                     loading="eager"
@@ -334,7 +400,7 @@ export default function VideoLibrarySection() {
                   />
                 )
               ) : (
-                <div className="flex h-full flex-col items-center justify-center p-6 text-center">
+                <div className="flex h-full flex-col items-center justify-center bg-black p-6 text-center">
                   <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-[#FF3B00] to-[#FF771C] text-white">
                     {playbackError ? (
                       <AlertCircle className="h-7 w-7" />
@@ -358,8 +424,20 @@ export default function VideoLibrarySection() {
               )}
             </div>
 
-            {/* Contact CTA */}
-            <div className="mt-5 flex justify-center">
+            {/* Modal Actions */}
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              {activeSource?.kind === "linkedin" && (
+                <a
+                  href={activeSource.watchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#0077B5]/30 bg-[#0077B5]/10 px-5 py-3 text-sm font-semibold text-[#0077B5] transition hover:bg-[#0077B5] hover:text-white"
+                >
+                  <Linkedin className="h-4 w-4" />
+                  Watch on LinkedIn
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              )}
               <Link
                 href={CONTACT_HREF}
                 onClick={closeModal}

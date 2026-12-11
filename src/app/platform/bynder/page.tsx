@@ -7,35 +7,37 @@ import WhatYouGainSection from "@/src/components/sections/platform/bynder/WhatYo
 import WhyDlux from "@/src/components/sections/platform/bynder/WhyDlux";
 import ConsultationCTA from "@/src/components/WB-Component/Section/ConsultationCTA";
 import FAQSection from "@/src/components/WB-Component/Section/FAQ";
+import { Metadata } from "next";
 
-// export const metadata: Metadata = {
-//     title: "Adobe Analytics | Enterprise Digital Experience Analytics",
-//     description:
-//         "Unify customer data, measure digital marketing performance, and optimize journeys with AI-powered insights that drive smarter decisions on Adobe Analytics.",
-//     keywords: [
-//         "Marketing analytics",
-//         "Product analytics",
-//         "Enterprise analytics platform",
-//         "Customer segmentation",
-//         "Web analytics",
-//         "Advanced analytics",
-//         "Analytics platform",
-//         "Customer engagement analytics",
-//         "Customer Journey Analytics",
-//         "Adobe Analytics overview",
-//     ],
-//     alternates: {
-//         canonical: "https://www.dluxtech.com/platform/adobe/adobe-analytics",
-//     },
-//     openGraph: {
-//         title: "Adobe Analytics | Enterprise Digital Experience Analytics",
-//         description:
-//             "Master your customer journey with an enterprise-grade Adobe Analytics implementation — real-time insights, AI, and clean data that turn analytics into revenue.",
-//         url: "https://www.dluxtech.com/platform/adobe/adobe-analytics",
-//         siteName: "DLUX",
-//         type: "website",
-//     },
-// };
+export const metadata: Metadata = {
+  title: "Enterprise Digital Asset Management | Bynder DAM with DLUX ",
+  description:
+    "DLUX helps enterprises plan, implement, and integrate Bynder DAM, with metadata design, AI-powered search, governance, and adoption support across APAC. ",
+  keywords: [
+    "Bynder",
+    "Bynder DAM",
+    "digital asset management",
+    "DAM software",
+    "Bynder implementation partner",
+    "Bynder consulting",
+    "DAM implementation",
+    "DAM implementation APAC",
+    "AI-powered DAM",
+    "centralized digital assets",
+    "Bynder integration",
+    "Bynder Jira integration",
+    "Bynder Wrike integration",
+    "Bynder Boomi integration",
+    "Bynder API",
+    "metadata and taxonomy design",
+    "content operations",
+    "brand asset management",
+    "cloud DAM",
+  ],
+  alternates: {
+    canonical: "https://www.dluxtech.com/platform/bynder/",
+  },
+};
 
 
 export default function Bynder() {
