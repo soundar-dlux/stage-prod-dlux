@@ -216,7 +216,7 @@ export default function VideoLibrarySection() {
   return (
     <section
       ref={sectionRef}
-      className="relative mt-[30px] mb-[60px] bg-white"
+      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] py-10 sm:py-12 lg:py-[60px]"
     >
       <div className="mx-auto max-w-[1240px] px-6 sm:px-8">
 
@@ -320,7 +320,7 @@ export default function VideoLibrarySection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex w-full items-center justify-center pt-[30px]"
+          className="flex w-full items-center justify-center pt-8 sm:pt-[30px]"
         >
           <InfoNotice
             message="Can't find what you need? If your situation is different, our team can walk you through how we would approach it."
@@ -366,10 +366,10 @@ export default function VideoLibrarySection() {
             {/* Video Player */}
             <div
               className={`relative w-full overflow-hidden rounded-xl ${activeSource?.kind === "linkedin"
-                  ? activeSource.isCompact
-                    ? "h-[415px] bg-black"
-                    : "h-[460px] bg-white sm:h-[540px]"
-                  : "aspect-video bg-black"
+                ? activeSource.isCompact
+                  ? "h-[415px] bg-black"
+                  : "h-[460px] bg-white sm:h-[540px]"
+                : "aspect-video bg-black"
                 }`}
             >
               {activeSource && !playbackError ? (

@@ -28,13 +28,13 @@ export default function HeroBanner({
   return (
 
     <section
-      className="relative isolate mb-[60px] overflow-hidden"
+      className="relative isolate overflow-hidden"
       style={{
         background:
           "linear-gradient(176.3deg, #F7F7F7 86.02%, #FE3908 253.26%)",
       }}
     >
-      <div className="relative mx-auto flex md:flex-col lg:flex-row flex-col min-h-[447px] max-w-[1280px] grid-cols-1 items-center gap-8 px-5 py-10 sm:px-8 md:grid-cols-2 md:gap-8 md:px-12 md:py-12 lg:gap-10 lg:px-16 lg:py-16">
+      <div className="relative mx-auto flex md:flex-col lg:flex-row flex-col min-h-[447px] max-w-[1280px] grid-cols-1 items-center gap-8 px-5 py-10 sm:px-8 sm:py-12 md:grid-cols-2 md:gap-8 md:px-12 md:py-12 lg:gap-10 lg:px-16 lg:py-[60px]">
 
         {/* Left Content */}
         <div className="relative z-10 w-full max-w-[490px]">

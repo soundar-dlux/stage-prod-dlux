@@ -101,7 +101,7 @@ export default function ServiceProcess({
         </div>
 
         {/* Full Width Horizontal Line */}
-        <div className="mt-16 w-full">
+        <div className="mt-10 sm:mt-12 lg:mt-[60px] w-full">
           <HorizontalLine />
         </div>
 

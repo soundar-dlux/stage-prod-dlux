@@ -59,11 +59,7 @@ export default function FAQSection({
 
   return (
     <section
-      className={`relative w-full py-16 sm:py-20 lg:py-10 overflow-hidden mt-[30px] mb-[60px] ${className}`}
-      style={{
-        background:
-          "radial-gradient(circle at 0% 100%, rgba(255, 235, 225, 0.45) 0%, transparent 45%), radial-gradient(circle at 100% 100%, rgba(255, 235, 225, 0.45) 0%, transparent 45%), #FFFFFF",
-      }}
+      className={`relative w-full bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] py-10 sm:py-12 lg:py-[60px] overflow-hidden ${className}`}
     >
       <div className="mx-auto max-w-[1100px] px-6 sm:px-8">
         {/* Title */}
@@ -107,9 +103,8 @@ export default function FAQSection({
                   {/* Circular Chevron Arrow Button */}
                   <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-[#FF500D] text-[#FF500D] transition-all duration-300 group-hover:bg-[#FF500D] group-hover:text-white">
                     <ChevronDown
-                      className={`h-4 w-4 sm:h-5 sm:w-5 transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : "rotate-0"
-                      }`}
+                      className={`h-4 w-4 sm:h-5 sm:w-5 transition-transform duration-300 ${isOpen ? "rotate-180" : "rotate-0"
+                        }`}
                     />
                   </div>
                 </button>

@@ -24,7 +24,7 @@ export default function IntegrationOptionsSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] mt-[30px] mb-[60px]"
+      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] py-10 sm:py-12 lg:py-[60px]"
     >
       <div className="mx-auto max-w-[1240px] px-6 sm:px-8">
 
@@ -133,7 +133,7 @@ export default function IntegrationOptionsSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="w-full pt-[30px] pb-[30px]"
+          className="w-full pt-8 sm:pt-[30px]"
         >
           <InfoNotice
             isInView={isInView}

@@ -6,7 +6,7 @@ import ImageLRComponenets from "@/src/components/WB-Component/ImageLR";
 
 export default function BynderOverview() {
     return (
-        <section   className="relative isolate mb-[60px] mt-[60px] overflow-hidden px-6 lg:px-8">
+        <section className="relative isolate overflow-hidden bg-white px-6 py-10 sm:px-8 sm:py-12 lg:px-8 lg:py-[60px]">
             <ImageLRComponenets
                 imagePosition="left"
                 title="Bynder Overview "

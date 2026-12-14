@@ -11,14 +11,13 @@ export default function OrangeGradientCircle({
       aria-hidden="true"
       className={`
         pointer-events-none absolute
-        h-12 w-12 rounded-full
+        rounded-full
         bg-[radial-gradient(circle,#FE4F00_0%,#FF6B1A_35%,#FE4F00_65%,transparent_100%)]
-        blur-lg
-        opacity-70
-        drop-shadow-[0_0_35px_rgba(254,79,0,0.8)]
-        ${className}
+        blur-[40px]
+        opacity-60
+        drop-shadow-[0_0_35px_rgba(254,79,0,0.75)]
+        ${className || "h-12 w-12"}
       `}
     />
   );
 }
-    

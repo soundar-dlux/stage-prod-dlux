@@ -66,7 +66,7 @@ export default function WhatYouGainSection() {
 
     <section
       ref={sectionRef}
-      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] mt-[60px] mb-[60px] "
+      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] py-10 sm:py-12 lg:py-[60px]"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
@@ -117,7 +117,7 @@ export default function WhatYouGainSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="w-full flex justify-center items-center pt-[30px] pb-[60px]"
+          className="w-full flex justify-center items-center pt-8 sm:pt-[30px]"
         >
           <div className="w-fit max-w-full mx-auto">
             <InfoNotice
