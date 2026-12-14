@@ -262,15 +262,16 @@ export default function VideoLibrarySection() {
                 className="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-[#FCE6D8] bg-white text-left shadow-[0_4px_25px_rgba(255,80,13,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_36px_rgba(255,80,13,0.12)] sm:flex-row sm:rounded-[28px]"
               >
                 {/* Thumbnail */}
-                <div className="relative flex min-h-[190px] w-full items-center justify-center overflow-hidden bg-[#FFF0E8] sm:w-[46%]">
+                <div className="relative flex w-full items-center justify-center overflow-hidden bg-[#FFF0E8] sm:min-h-[200px] sm:w-[46%]">
 
                   {!failedThumbnails.includes(video.id) ? (
                     <Image
                       src={video.thumbnailUrl}
                       alt={`${video.title} video thumbnail`}
-                      fill
+                      width={1200}
+                      height={675}
                       sizes="(max-width: 640px) 100vw, 46vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="h-auto w-full object-contain transition-transform duration-500 group-hover:scale-105 sm:h-full"
                       onError={() => {
                         setFailedThumbnails((previous) =>
                           previous.includes(video.id)
@@ -280,7 +281,7 @@ export default function VideoLibrarySection() {
                       }}
                     />
                   ) : (
-                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#FFF0E8] to-[#FFD9C5]">
+                    <div className="flex min-h-[190px] w-full items-center justify-center bg-gradient-to-br from-[#FFF0E8] to-[#FFD9C5] sm:h-full">
                       <Play className="h-12 w-12 text-[#FF500D]/40" />
                     </div>
                   )}
