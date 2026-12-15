@@ -68,7 +68,7 @@ export default function FAQSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-12 sm:mb-16 text-center"
+          className="text-center"
         >
           <h2 className="text-[32px] md:text-[34px] lg:text-[48px] font-extrabold tracking-tight text-[#FF500D]">
             {title}
