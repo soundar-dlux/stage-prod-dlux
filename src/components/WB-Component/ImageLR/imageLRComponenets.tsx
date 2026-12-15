@@ -58,6 +58,7 @@ export interface ImageLRComponentsProps {
   bgVariant?: "dark" | "light" | "white" | "transparent";
 
   className?: string;
+  titleClassName?: string;
   gridRatio?: "6-6" | "5-7" | "7-5";
 
   children?: React.ReactNode;
@@ -102,6 +103,7 @@ export function ImageLRComponents({
   bgVariant = "dark",
 
   className = "",
+  titleClassName = "text-2xl sm:text-3xl md:text-4xl lg:text-5xl",
   gridRatio = "6-6",
 
   children,
@@ -425,7 +427,7 @@ export function ImageLRComponents({
             {/* TITLE */}
             <motion.h2
               variants={itemVariants}
-              className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] ${isWhiteBg
+              className={`${titleClassName} font-extrabold tracking-tight leading-[1.15] ${isWhiteBg
                 ? "text-surface-dark"
                 : "text-surface-white"
                 }`}

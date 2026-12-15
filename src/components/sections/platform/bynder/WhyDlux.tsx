@@ -7,7 +7,7 @@ import HorizontalLine from "@/src/components/WB-Component/Line/HorizontalLine";
 
 export default function WhyDlux() {
   return (
-    <section className="relative isolate overflow-hidden bg-brand-white px-5 py-12 sm:px-8 sm:py-14 lg:px-[120px] lg:py-[60px]">
+    <section className="relative isolate overflow-hidden bg-brand-white px-5 py-[30px] sm:px-8 lg:px-[120px]">
       <div className="mx-auto w-full max-w-[1440px]">
         <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-[72px]">
 
@@ -36,7 +36,7 @@ export default function WhyDlux() {
                 className="pointer-events-none absolute -right-8 -top-7 -z-10 h-16 w-16 rounded-full bg-[radial-gradient(circle,_rgba(254,120,12,0.35)_0%,_rgba(254,57,8,0.15)_45%,_transparent_75%)] blur-xl sm:-right-12 sm:-top-10 sm:h-24 sm:w-24 lg:-right-14 lg:-top-12 lg:h-28 lg:w-28"
               />
 
-              <h2 className="relative z-10 text-3xl font-bold leading-tight tracking-tight text-brand-black sm:text-4xl lg:text-[44px] lg:leading-[1.2]">
+              <h2 className="relative z-10 text-[32px] md:text-[34px] lg:text-[48px] font-bold leading-tight tracking-tight text-brand-black lg:leading-[1.2]">
                 Why{" "}
                 <span className="bg-gradient-to-r from-subGradientText-from to-subGradientText-to bg-clip-text text-transparent">
                   DLUX

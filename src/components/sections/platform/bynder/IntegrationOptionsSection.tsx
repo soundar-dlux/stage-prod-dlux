@@ -24,7 +24,7 @@ export default function IntegrationOptionsSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] py-10 sm:py-12 lg:py-[60px]"
+      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] py-[30px]"
     >
       <div className="mx-auto max-w-[1240px] px-6 sm:px-8">
 
@@ -35,7 +35,7 @@ export default function IntegrationOptionsSection() {
           transition={{ duration: 0.6 }}
           className="mb-12 text-center sm:mb-16"
         >
-          <h2 className="text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl md:text-5xl">
+          <h2 className="text-[32px] md:text-[34px] lg:text-[48px] font-extrabold tracking-tight text-[#111111]">
             Integration{" "}
             <span className="bg-gradient-to-r from-subGradientText-from to-subGradientText-to bg-clip-text text-transparent">
               Options

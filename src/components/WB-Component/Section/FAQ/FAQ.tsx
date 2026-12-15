@@ -59,7 +59,7 @@ export default function FAQSection({
 
   return (
     <section
-      className={`relative w-full bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] py-10 sm:py-12 lg:py-[60px] overflow-hidden ${className}`}
+      className={`relative w-full bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] py-[30px] overflow-hidden ${className}`}
     >
       <div className="mx-auto max-w-[1100px] px-6 sm:px-8">
         {/* Title */}
@@ -70,7 +70,7 @@ export default function FAQSection({
           transition={{ duration: 0.5 }}
           className="mb-12 sm:mb-16 text-center"
         >
-          <h2 className="text-3xl font-extrabold tracking-tight text-[#FF500D] sm:text-4xl lg:text-[42px]">
+          <h2 className="text-[32px] md:text-[34px] lg:text-[48px] font-extrabold tracking-tight text-[#FF500D]">
             {title}
           </h2>
         </motion.div>

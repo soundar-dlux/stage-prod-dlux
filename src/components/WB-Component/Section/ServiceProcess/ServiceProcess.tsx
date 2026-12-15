@@ -40,7 +40,7 @@ export default function ServiceProcess({
 
           {/* Left Content */}
           <div className="w-full">
-            <h2 className="mb-4 text-4xl font-extrabold leading-tight tracking-tight text-black sm:text-4xl lg:text-[42px]">
+            <h2 className="mb-4 text-[32px] md:text-[34px] lg:text-[48px] font-extrabold leading-tight tracking-tight text-black">
               {highlightText && (
                 <span className="bg-gradient-to-r from-subGradientText-from to-subGradientText-to bg-clip-text text-transparent">
                   {highlightText}

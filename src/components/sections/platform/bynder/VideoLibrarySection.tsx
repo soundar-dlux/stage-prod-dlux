@@ -216,7 +216,7 @@ export default function VideoLibrarySection() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] py-10 sm:py-12 lg:py-[60px]"
+      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] py-[30px]"
     >
       <div className="mx-auto max-w-[1240px] px-6 sm:px-8">
 
@@ -227,7 +227,7 @@ export default function VideoLibrarySection() {
           transition={{ duration: 0.6 }}
           className="mx-auto max-w-4xl text-center"
         >
-          <h2 className="text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl md:text-5xl">
+          <h2 className="text-[32px] md:text-[34px] lg:text-[48px] font-extrabold tracking-tight text-[#111111]">
             Bynder Implementation{" "}
             <span className="bg-gradient-to-r from-subGradientText-from to-subGradientText-to bg-clip-text text-transparent">
               Video Library
@@ -262,47 +262,49 @@ export default function VideoLibrarySection() {
                 className="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-[#FCE6D8] bg-white text-left shadow-[0_4px_25px_rgba(255,80,13,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_36px_rgba(255,80,13,0.12)] sm:flex-row sm:rounded-[28px]"
               >
                 {/* Thumbnail */}
-                <div className="relative flex w-full items-center justify-center overflow-hidden bg-[#FFF0E8] sm:min-h-[200px] sm:w-[46%]">
+                <div className="relative flex aspect-[263/190] w-full shrink-0 items-center justify-center overflow-hidden bg-white sm:w-[263px]">
+                  <div className="relative h-full w-full overflow-hidden">
+                    {!failedThumbnails.includes(video.id) ? (
+                      <Image
+                        src={video.thumbnailUrl}
+                        alt={`${video.title} video thumbnail`}
+                        fill
+                        sizes="(max-width: 639px) 100vw, 263px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        onError={() => {
+                          setFailedThumbnails((previous) =>
+                            previous.includes(video.id)
+                              ? previous
+                              : [...previous, video.id]
+                          );
+                        }}
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#FFF0E8] to-[#FFD9C5]">
+                        <Play className="h-12 w-12 text-[#FF500D]/40" />
+                      </div>
+                    )}
 
-                  {!failedThumbnails.includes(video.id) ? (
-                    <Image
-                      src={video.thumbnailUrl}
-                      alt={`${video.title} video thumbnail`}
-                      width={1200}
-                      height={675}
-                      sizes="(max-width: 640px) 100vw, 46vw"
-                      className="h-auto w-full object-contain transition-transform duration-500 group-hover:scale-105 sm:h-full"
-                      onError={() => {
-                        setFailedThumbnails((previous) =>
-                          previous.includes(video.id)
-                            ? previous
-                            : [...previous, video.id]
-                        );
-                      }}
-                    />
-                  ) : (
-                    <div className="flex min-h-[190px] w-full items-center justify-center bg-gradient-to-br from-[#FFF0E8] to-[#FFD9C5] sm:h-full">
-                      <Play className="h-12 w-12 text-[#FF500D]/40" />
+                    {/* Image Overlay */}
+                    <div className="absolute inset-0 bg-black/15 transition-colors duration-300 group-hover:bg-black/30" />
+
+                    {/* Play Button */}
+                    <div className="absolute bottom-3 right-3 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/95 text-[#FF500D] shadow-lg backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-gradient-to-tr group-hover:from-[#FF3B00] group-hover:to-[#FF771C] group-hover:text-white">
+                      <Play className="ml-0.5 h-4 w-4 fill-current" />
                     </div>
-                  )}
 
-                  <div className="absolute inset-0 bg-black/15 transition-colors duration-300 group-hover:bg-black/30" />
-
-                  {/* Play Button */}
-                  <div className="absolute bottom-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/95 text-[#FF500D] shadow-lg backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-gradient-to-tr group-hover:from-[#FF3B00] group-hover:to-[#FF771C] group-hover:text-white">
-                    <Play className="ml-0.5 h-4 w-4 fill-current" />
+                    {/* Video Coming Soon */}
+                    {!hasValidUrl && (
+                      <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white">
+                        Video coming soon
+                      </span>
+                    )}
                   </div>
-
-                  {!hasValidUrl && (
-                    <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white">
-                      Video coming soon
-                    </span>
-                  )}
                 </div>
 
                 {/* Content */}
-                <div className="flex w-full flex-col justify-center p-6 sm:w-[54%] sm:p-8">
-                  <h3 className="mb-4 text-base font-bold leading-snug text-[#111111] transition-colors duration-200 group-hover:text-[#FF500D] sm:text-lg">
+                <div className="flex w-full flex-col justify-center p-5 sm:w-[52%] sm:p-6 lg:w-[50%]">
+                  <h3 className="mb-3 text-base font-bold leading-snug text-[#111111] transition-colors duration-200 group-hover:text-[#FF500D] lg:text-[17px]">
                     {video.title}
                   </h3>
 

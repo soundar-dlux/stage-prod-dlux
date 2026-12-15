@@ -34,11 +34,11 @@ export default function HeroBanner({
           "linear-gradient(176.3deg, #F7F7F7 86.02%, #FE3908 253.26%)",
       }}
     >
-      <div className="relative mx-auto flex md:flex-col lg:flex-row flex-col min-h-[447px] max-w-[1280px] grid-cols-1 items-center gap-8 px-5 py-10 sm:px-8 sm:py-12 md:grid-cols-2 md:gap-8 md:px-12 md:py-12 lg:gap-10 lg:px-16 lg:py-[60px]">
+      <div className="relative mx-auto flex md:flex-col lg:flex-row flex-col min-h-[447px] max-w-[1280px] grid-cols-1 items-center gap-8 px-5 py-[30px] sm:px-8 md:grid-cols-2 md:gap-8 md:px-12 lg:gap-10 lg:px-16">
 
         {/* Left Content */}
-        <div className="relative z-10 w-full max-w-[490px]">
-          <Badge className="mb-6">Bynder DAM with DLUX</Badge>
+        <div className="relative z-10 flex w-full max-w-[490px] flex-col items-center text-center md:self-start md:items-start md:text-left lg:self-auto">
+          <Badge className="mb-6 max-w-full">Bynder DAM with DLUX</Badge>
 
           <h1 className="w-full max-w-[650px] text-[34px] font-extrabold leading-[1.12] tracking-[-1px] text-black sm:text-[40px] lg:text-[50px]">
             Make Every Digital Asset Work Harder for{" "}

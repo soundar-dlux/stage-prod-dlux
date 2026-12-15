@@ -66,7 +66,7 @@ export default function WhatYouGainSection() {
 
     <section
       ref={sectionRef}
-      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] py-10 sm:py-12 lg:py-[60px]"
+      className="relative bg-[linear-gradient(180.82deg,#FFFFFF_0.71%,#FE3908_1031.19%)] py-[30px]"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
@@ -78,7 +78,7 @@ export default function WhatYouGainSection() {
           className="mx-auto max-w-4xl text-center"
         >
 
-          <h2 className="text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl md:text-5xl">
+          <h2 className="text-[32px] md:text-[34px] lg:text-[48px] font-bold tracking-tight text-[#111111]">
             What You Gain with{" "}
             <span className="bg-gradient-to-r from-subGradientText-from to-subGradientText-to bg-clip-text text-transparent">Bynder DAM</span>
           </h2>

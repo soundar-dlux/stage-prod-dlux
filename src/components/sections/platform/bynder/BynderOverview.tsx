@@ -6,10 +6,12 @@ import ImageLRComponenets from "@/src/components/WB-Component/ImageLR";
 
 export default function BynderOverview() {
     return (
-        <section className="relative isolate overflow-hidden bg-white px-6 py-10 sm:px-8 sm:py-12 lg:px-8 lg:py-[60px]">
+        <section className="relative isolate overflow-hidden bg-white px-6 py-[30px] sm:px-8 lg:px-8">
             <ImageLRComponenets
                 imagePosition="left"
+                mobileImagePosition="top"
                 title="Bynder Overview "
+                titleClassName="text-[32px] md:text-[34px] lg:text-[48px]"
                 highlightText="Bynder"
                 highlightColor="bg-gradient-to-r from-subGradientText-from to-subGradientText-to bg-clip-text text-transparent"
                 description={[
@@ -22,6 +24,7 @@ export default function BynderOverview() {
                 showSectionBottomLine
                 showTopLine={false}
                 bgVariant="white"
+                    
             />
         </section>
     );
