@@ -39,8 +39,8 @@ export function ConsultationCTA({
   };
 
   return (
-    <section className={`relative bg-[linear-gradient(182.02deg,#000000_1.7%,#FE3908_221.82%)] px-6 py-[30px] sm:px-8 lg:px-20 ${className}`}>
-      <div className="max-w-5xl mx-auto relative z-10 flex flex-col items-center gap-[10px]">
+    <section className={`relative bg-[linear-gradient(182.02deg,#000000_1.7%,#FE3908_221.82%)] ${className}`}>
+      <div className="max-w-full mx-auto relative z-10 flex flex-col items-center gap-[10px] lg:p-[80px] p-[40px]">
         {/* Heading */}
         <motion.h2
           initial={{ opacity: 0, y: 25 }}
