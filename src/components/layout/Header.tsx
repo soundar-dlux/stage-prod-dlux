@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { FaAngleRight } from "react-icons/fa6";
 import MobileMenu from "../layout/MobileMenu";
-import Button from "../ui/Button";
+import { PrimaryButton } from "../WB-Component/Buttons";
 
 const navItems: string[] = [
   "Home",
@@ -128,8 +128,8 @@ export default function Header() {
           <nav className="hidden lg:flex">
             <ul
               className={`flex items-center gap-6 ${scrolled
-                  ? ""
-                  : "px-6 py-3 bg-white/20 backdrop-blur-xl rounded-full shadow-inner"
+                ? ""
+                : "px-6 py-3 bg-white/20 backdrop-blur-xl rounded-full shadow-inner"
                 }`}
             >
               {navItems.map((item) => {
@@ -164,8 +164,8 @@ export default function Header() {
                         {/* Active + Hover Underline */}
                         <span
                           className={`absolute left-0 -bottom-1 h-[2px] w-full bg-[#FF3901] transform transition-all duration-300 origin-left ${pathname === baseHref
-                              ? "scale-x-100"
-                              : "scale-x-0 group-hover:scale-x-100"
+                            ? "scale-x-100"
+                            : "scale-x-0 group-hover:scale-x-100"
                             }`}
                         />
                       </span>
@@ -185,8 +185,8 @@ export default function Header() {
                                 <Link
                                   href={subHref}
                                   className={`flex items-center justify-between py-2 transition-all ${pathname === subHref
-                                      ? "text-[#FF3901]"
-                                      : "text-gray-300 hover:text-[#FF3901]"
+                                    ? "text-[#FF3901]"
+                                    : "text-gray-300 hover:text-[#FF3901]"
                                     }`}
                                 >
                                   <span>{subItem.title}</span>
@@ -212,8 +212,8 @@ export default function Header() {
                                             key={j}
                                             href={deepHref}
                                             className={`block py-2 transition ${pathname === deepHref
-                                                ? "text-[#FF3901]"
-                                                : "text-gray-300 hover:text-[#FF3901]"
+                                              ? "text-[#FF3901]"
+                                              : "text-gray-300 hover:text-[#FF3901]"
                                               }`}
                                           >
                                             {deep}
@@ -239,7 +239,7 @@ export default function Header() {
           {!scrolled && (
             <div className="hidden lg:block">
               <Link href="/contact-us">
-                <Button>Contact Us</Button>
+                <PrimaryButton>Contact Us</PrimaryButton>
               </Link>
             </div>
           )}

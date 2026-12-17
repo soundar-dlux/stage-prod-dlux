@@ -81,17 +81,38 @@ export default function StoryDetailClient({ story, relatedStories }: Props) {
         return;
       }
 
+      if (!data.downloadUrl) {
+        setErrorMsg("PDF download link is unavailable for this case study.");
+        setSubmitting(false);
+        return;
+      }
+
+      const fileRes = await fetch(data.downloadUrl, { cache: "no-store" });
+      if (!fileRes.ok) {
+        let downloadError = "Failed to download PDF. Please try again.";
+        try {
+          const errJson = await fileRes.json();
+          if (errJson?.error) downloadError = errJson.error;
+        } catch {
+          // Non-JSON error body
+        }
+        setErrorMsg(downloadError);
+        setSubmitting(false);
+        return;
+      }
+
+      const blob = await fileRes.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = data.fileName || "case-study.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+
       setSubmitting(false);
       setShowPopup(false);
-
-      if (data.downloadUrl) {
-        const link = document.createElement("a");
-        link.href = data.downloadUrl;
-        link.download = data.fileName || "case-study.pdf";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      }
     } catch {
       setErrorMsg("Network error. Please try again.");
       setSubmitting(false);

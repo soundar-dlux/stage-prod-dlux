@@ -41,6 +41,7 @@ export const ALLOWED_MEDIA_HOSTS = new Set([
 // Exact allowlisted PDF hosts
 export const ALLOWED_PDF_HOSTS = new Set([
   "assets.ctfassets.net",
+  "downloads.ctfassets.net",
   "images.ctfassets.net",
   "dluxtech.com",
   "www.dluxtech.com",

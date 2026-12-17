@@ -143,6 +143,10 @@ export function PrimaryButton({
     </motion.span>
   );
 
+  const wrapperClass = className.includes("w-full")
+    ? "flex w-full"
+    : "inline-flex";
+
   if (href) {
     return (
       <a
@@ -150,7 +154,7 @@ export function PrimaryButton({
         onClick={disabled ? undefined : onClick}
         aria-disabled={disabled || undefined}
         tabIndex={disabled ? -1 : undefined}
-        className="inline-flex"
+        className={wrapperClass}
       >
         {buttonContent}
       </a>
@@ -162,7 +166,7 @@ export function PrimaryButton({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className="inline-flex"
+      className={wrapperClass}
     >
       {buttonContent}
     </button>

@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { FaAngleRight, FaAngleDown } from "react-icons/fa6";
 import { X, Menu } from "lucide-react";
-import Button from "../ui/Button";
+import { PrimaryButton } from "../WB-Component/Buttons";
 import {
   useCallback,
   useEffect,
@@ -304,11 +304,10 @@ export function TempNav() {
   const getLinkClass = (href: string) => {
     const isActive = isPathActive(pathname, href);
 
-    return `relative block px-2 py-2 font-medium transition-colors duration-200 ${
-      isActive
+    return `relative block px-2 py-2 font-medium transition-colors duration-200 ${isActive
         ? "text-[#FF3901]"
         : "text-gray-200 hover:text-[#FF3901]"
-    }`;
+      }`;
   };
 
   return (
@@ -378,11 +377,10 @@ export function TempNav() {
                           {item}
 
                           <span
-                            className={`absolute -bottom-1 left-0 h-[2px] w-full origin-left transform bg-[#FF3901] transition-transform duration-200 ${
-                              isCurrentActive
+                            className={`absolute -bottom-1 left-0 h-[2px] w-full origin-left transform bg-[#FF3901] transition-transform duration-200 ${isCurrentActive
                                 ? "scale-x-100"
                                 : "scale-x-0"
-                            }`}
+                              }`}
                           />
                         </span>
                       </Link>
@@ -405,11 +403,10 @@ export function TempNav() {
                           aria-haspopup="true"
                         >
                           <FaAngleDown
-                            className={`text-xs transition-transform duration-200 ${
-                              isDropdownOpen
+                            className={`text-xs transition-transform duration-200 ${isDropdownOpen
                                 ? "rotate-180 text-[#FF3901]"
                                 : ""
-                            }`}
+                              }`}
                           />
                         </button>
                       )}
@@ -486,11 +483,10 @@ export function TempNav() {
                                       <Link
                                         href={subHref}
                                         onClick={closeDesktopMenus}
-                                        className={`flex flex-1 items-center px-3 py-2.5 text-sm transition-colors ${
-                                          isSubActive
+                                        className={`flex flex-1 items-center px-3 py-2.5 text-sm transition-colors ${isSubActive
                                             ? "font-semibold text-[#FF3901]"
                                             : "text-gray-300 hover:text-white"
-                                        }`}
+                                          }`}
                                       >
                                         {subItem.title}
                                       </Link>
@@ -513,11 +509,10 @@ export function TempNav() {
                                           aria-expanded={isSubOpen}
                                         >
                                           <FaAngleRight
-                                            className={`text-xs transition-transform duration-200 ${
-                                              isSubOpen
+                                            className={`text-xs transition-transform duration-200 ${isSubOpen
                                                 ? "translate-x-1 text-[#FF3901]"
                                                 : ""
-                                            }`}
+                                              }`}
                                           />
                                         </button>
                                       )}
@@ -578,11 +573,10 @@ export function TempNav() {
                                                     onClick={
                                                       closeDesktopMenus
                                                     }
-                                                    className={`block rounded-lg px-3 py-2 text-sm transition-colors ${
-                                                      isDeepActive
+                                                    className={`block rounded-lg px-3 py-2 text-sm transition-colors ${isDeepActive
                                                         ? "bg-white/5 font-semibold text-[#FF3901]"
                                                         : "text-gray-300 hover:bg-white/5 hover:text-[#FF3901]"
-                                                    }`}
+                                                      }`}
                                                   >
                                                     {deep.title}
                                                   </Link>
@@ -609,9 +603,7 @@ export function TempNav() {
 
           {/* Desktop CTA */}
           <div className="hidden lg:block">
-            <Link href="/contact-us">
-              <Button>Contact Us</Button>
-            </Link>
+            <PrimaryButton href="/contact-us">Contact Us</PrimaryButton>
           </div>
 
           {/* Mobile hamburger */}
@@ -713,11 +705,10 @@ export function TempNav() {
                       <Link
                         href={baseHref}
                         onClick={closeMobileMenu}
-                        className={`text-xl font-bold tracking-tight transition-colors ${
-                          isCurrentActive
+                        className={`text-xl font-bold tracking-tight transition-colors ${isCurrentActive
                             ? "text-[#FF3901]"
                             : "text-white hover:text-[#FF3901]"
-                        }`}
+                          }`}
                       >
                         {item}
                       </Link>
@@ -737,11 +728,10 @@ export function TempNav() {
                           aria-controls={submenuId}
                         >
                           <FaAngleDown
-                            className={`text-xs transition-transform duration-200 ${
-                              isMenuOpen
+                            className={`text-xs transition-transform duration-200 ${isMenuOpen
                                 ? "rotate-180 text-[#FF3901]"
                                 : ""
-                            }`}
+                              }`}
                           />
                         </button>
                       )}
@@ -791,8 +781,8 @@ export function TempNav() {
                               const deepMenuId = `mobile-deep-${item
                                 .toLowerCase()
                                 .replace(/\s+/g, "-")}-${subItem.title
-                                .toLowerCase()
-                                .replace(/[^a-z0-9]+/g, "-")}`;
+                                  .toLowerCase()
+                                  .replace(/[^a-z0-9]+/g, "-")}`;
 
                               return (
                                 <div
@@ -803,11 +793,10 @@ export function TempNav() {
                                     <Link
                                       href={subHref}
                                       onClick={closeMobileMenu}
-                                      className={`text-base font-medium transition-colors ${
-                                        isSubActive
+                                      className={`text-base font-medium transition-colors ${isSubActive
                                           ? "text-[#FF3901]"
                                           : "text-neutral-300 hover:text-white"
-                                      }`}
+                                        }`}
                                     >
                                       {subItem.title}
                                     </Link>
@@ -828,11 +817,10 @@ export function TempNav() {
                                         aria-controls={deepMenuId}
                                       >
                                         <FaAngleDown
-                                          className={`text-xs transition-transform duration-200 ${
-                                            isSubOpen
+                                          className={`text-xs transition-transform duration-200 ${isSubOpen
                                               ? "rotate-180 text-[#FF3901]"
                                               : ""
-                                          }`}
+                                            }`}
                                         />
                                       </button>
                                     )}
@@ -884,11 +872,10 @@ export function TempNav() {
                                                   onClick={
                                                     closeMobileMenu
                                                   }
-                                                  className={`py-1.5 text-sm transition-colors ${
-                                                    isDeepActive
+                                                  className={`py-1.5 text-sm transition-colors ${isDeepActive
                                                       ? "font-semibold text-[#FF3901]"
                                                       : "text-neutral-400 hover:text-white"
-                                                  }`}
+                                                    }`}
                                                 >
                                                   {deep.title}
                                                 </Link>
@@ -912,15 +899,13 @@ export function TempNav() {
 
             {/* Mobile CTA */}
             <div className="border-t border-neutral-800 pt-4">
-              <Link
+              <PrimaryButton
                 href="/contact-us"
                 onClick={closeMobileMenu}
-                className="block"
+                className="w-full"
               >
-                <span className="block w-full rounded-full bg-gradient-to-r from-[#FF780C] to-[#FE3908] py-3.5 text-center text-base font-bold text-white shadow-xl transition-opacity hover:opacity-95">
-                  Contact Us
-                </span>
-              </Link>
+                Contact Us
+              </PrimaryButton>
             </div>
           </motion.div>
         )}

@@ -366,7 +366,11 @@ export async function resolveGatedAsset(params: {
 
       const item = data?.caseStudyCollection?.items?.[0];
       const rawPdfUrl = item?.caseStudyPdf?.url;
-      const safeUrl = getSafePdfUrl(rawPdfUrl);
+      const normalizedPdfUrl =
+        typeof rawPdfUrl === "string" && rawPdfUrl.startsWith("//")
+          ? `https:${rawPdfUrl}`
+          : rawPdfUrl;
+      const safeUrl = getSafePdfUrl(normalizedPdfUrl);
 
       if (safeUrl) {
         return {
@@ -486,8 +490,18 @@ export function setDownloadTokenSecretForTesting(secret: string | null): void {
 const DEFAULT_EXPIRATION_MS = 10 * 60 * 1000; // 10 minutes
 
 // Active pluggable stores for token replay prevention & distributed rate limiting
-let activeTokenStore: TokenStore = createDefaultTokenStore();
-let activeRateLimitStore: RateLimitStore = createDefaultRateLimitStore();
+// Persist default in-memory stores on globalThis so Next.js dev/HMR reloads do not drop issued tokens between POST and GET.
+const globalStores = globalThis as typeof globalThis & {
+  __dluxDefaultTokenStore?: TokenStore;
+  __dluxDefaultRateLimitStore?: RateLimitStore;
+};
+
+let activeTokenStore: TokenStore =
+  globalStores.__dluxDefaultTokenStore ??
+  (globalStores.__dluxDefaultTokenStore = createDefaultTokenStore());
+let activeRateLimitStore: RateLimitStore =
+  globalStores.__dluxDefaultRateLimitStore ??
+  (globalStores.__dluxDefaultRateLimitStore = createDefaultRateLimitStore());
 
 export function setDownloadTokenStore(store: TokenStore): void {
   activeTokenStore = store;
