@@ -70,6 +70,7 @@ export function AepCtaSection({
   return (
     <>
       <section
+        id="contact"
         style={{
           background: "linear-gradient(182.02deg, #000000 1.7%, #FE3908 221.82%)",
         }}

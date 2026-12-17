@@ -7,6 +7,7 @@ import WhatYouGainSection from "@/src/components/sections/platform/bynder/WhatYo
 import WhyDlux from "@/src/components/sections/platform/bynder/WhyDlux";
 import ConsultationCTA from "@/src/components/WB-Component/Section/ConsultationCTA";
 import FAQSection from "@/src/components/WB-Component/Section/FAQ";
+import SmoothScroll from "@/src/components/WB-Component/SmoothScroll";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
 export default function Bynder() {
   return (
     <main className="min-h-screen bg-white">
-
+      <SmoothScroll />
       <HeroBanner />
       <BynderOverview />
       <WhatYouGainSection />

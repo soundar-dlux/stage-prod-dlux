@@ -343,6 +343,7 @@ export default function PremiumBanner({ initialSlides = [] }: BannerProps) {
         isOpen={modalOpen}
         videoUrl={selectedVideo}
         onClose={() => setModalOpen(false)}
+        linkedinCompact
       />
     </>
   );

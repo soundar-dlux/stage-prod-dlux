@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import ImageLRComponenets, { ImageLRComponents } from "@/src/components/ui/WB-Components/imageLRComponenets";
 import HeroBanner from "@/src/components/sections/platform/adobe/adobe-aep/Hero";
+import { WhyAepSection } from "@/src/components/sections/platform/adobe/adobe-aep/WhyAep";
 import CapabilitiesSection from "@/src/components/sections/platform/adobe/adobe-aep/Capabilities";
 import SolutionsSection from "@/src/components/sections/platform/adobe/adobe-aep/Solutions";
 import { BringItToLifeSection } from "@/src/components/sections/platform/adobe/adobe-aep/BringItToLife";
 import { WhyChooseDluxSection } from "@/src/components/sections/platform/adobe/adobe-aep/WhyChooseDlux";
 import { AepCtaSection } from "@/src/components/sections/platform/adobe/adobe-aep/AepCtaSection";
 import { AepFaqSection } from "@/src/components/sections/platform/adobe/adobe-aep/AepFaqSection";
+import SmoothScroll from "@/src/components/WB-Component/SmoothScroll";
 
 export const metadata: Metadata = {
     title: "Adobe Experience Platform (AEP) Services & Implementation | DLUX Tech",
@@ -40,26 +41,11 @@ export const metadata: Metadata = {
 export default function AdobeAnalytics() {
     return (
         <main className="min-h-screen">
+            <SmoothScroll />
             <HeroBanner />
 
             {/* Section 1: Image Left Condition with Dual-Color Title & Custom Button */}
-            <ImageLRComponents
-                imagePosition="left"
-                title="Why AEP"
-                highlightText="AEP"
-                highlightColor="text-brand-primary"
-                description={[
-                    "Customer data lives everywhere: websites, mobile apps, CRM systems, commerce platforms, and marketing tools. Left disconnected, that data creates blind spots and inconsistent experiences. Adobe Experience Platform (AEP) solves this by unifying customer data into one real-time system, giving teams the clarity to make faster decisions and deliver personalized experiences at every touchpoint.",
-                    "At DLUX Tech, we help businesses put that platform to work. Our experienced Adobe experts have experience in different areas and can help you build a system that scales.",
-                ]}
-                imageSrc="https://images.ctfassets.net/pj0maraabon4/105QVVrIOcFvcEdkO8zEvM/ea38f9b01554660e8ec384e79d9236d7/Why_AEP-Image.svg"
-                imageAlt="Adobe Analytics Dashboard Showcase"
-                primaryCta={{
-                    text: "Talk to our Adobe Experts",
-                    href: "#contact",
-                }}
-                bgVariant="white"
-            />
+            <WhyAepSection />
             {/* AEP Capabilities Section */}
             <CapabilitiesSection />
 

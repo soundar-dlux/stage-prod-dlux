@@ -2,18 +2,20 @@
 
 import { useEffect } from "react";
 import { Linkedin, ExternalLink } from "lucide-react";
-import { getVideoEmbedDetails } from "@/src/lib/security/content-urls";
+import { resolveSafeMedia } from "@/src/lib/security/content-urls";
 
 interface VideoModalProps {
   isOpen: boolean;
   videoUrl?: string;
   onClose: () => void;
+  linkedinCompact?: boolean;
 }
 
 export default function CommonVideoModal({
   isOpen,
   videoUrl,
   onClose,
+  linkedinCompact = false,
 }: VideoModalProps) {
   /* ✅ Hook always runs — condition handled inside */
   useEffect(() => {
@@ -35,9 +37,15 @@ export default function CommonVideoModal({
   /* ✅ Early return AFTER hook */
   if (!isOpen) return null;
 
-  const videoDetails = getVideoEmbedDetails(videoUrl, { autoplay: true });
+  const media = resolveSafeMedia(videoUrl, { autoplay: true });
+  const videoDetails = media?.kind === "embed" ? media : null;
+  const directMediaUrl = media?.kind === "direct" ? media.mediaUrl : null;
   const isLinkedIn = videoDetails?.type === "linkedin";
   const isYouTube = videoDetails?.type === "youtube";
+  const embedSrc =
+    isLinkedIn && videoDetails && linkedinCompact
+      ? `${videoDetails.embedUrl}?compact=1`
+      : videoDetails?.embedUrl;
 
   return (
     <div
@@ -49,7 +57,7 @@ export default function CommonVideoModal({
       onClick={onClose}
     >
       <div
-        className="relative w-[90%] md:w-[800px] aspect-video bg-black rounded-xl overflow-hidden shadow-2xl"
+        className="relative w-[90%] md:w-[800px] bg-black rounded-xl overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -65,24 +73,36 @@ export default function CommonVideoModal({
         </button>
 
         {/* Video */}
-        {videoDetails ? (
-          <iframe
-            src={videoDetails.embedUrl}
-            title={isYouTube ? "YouTube Video Player" : "LinkedIn Video Player"}
-            className="w-full h-full border-0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-        ) : (
-          <div className="flex w-full h-full items-center justify-center text-sm text-white/70">
-            Video source is unavailable or unsupported.
-          </div>
-        )}
+        <div className="w-full aspect-video bg-black">
+          {embedSrc ? (
+            <iframe
+              src={embedSrc}
+              title={isYouTube ? "YouTube Video Player" : "LinkedIn Video Player"}
+              scrolling="no"
+              className="w-full h-full border-0 overflow-hidden"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          ) : directMediaUrl ? (
+            <video
+              src={directMediaUrl}
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+              className="w-full h-full"
+            />
+          ) : (
+            <div className="flex w-full h-full items-center justify-center text-sm text-white/70">
+              Video source is unavailable or unsupported.
+            </div>
+          )}
+        </div>
 
         {/* LinkedIn Fallback Watch Button */}
         {isLinkedIn && videoDetails && (
-          <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center bg-black/85 border border-white/10 px-4 py-3 rounded-lg backdrop-blur-md">
+          <div className="flex justify-between items-center bg-black/95 border-t border-white/10 px-4 py-3">
             <span className="text-[11px] text-white/70 hidden sm:inline">
               If the video is blocked by cookies/security, watch directly on LinkedIn:
             </span>
@@ -101,7 +121,7 @@ export default function CommonVideoModal({
 
         {/* YouTube Fallback Watch Button */}
         {isYouTube && videoDetails && (
-          <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center bg-black/85 border border-white/10 px-4 py-3 rounded-lg backdrop-blur-md">
+          <div className="flex justify-between items-center bg-black/95 border-t border-white/10 px-4 py-3">
             <span className="text-[11px] text-white/70 hidden sm:inline">
               If the video player shows a configuration error, watch directly on YouTube:
             </span>

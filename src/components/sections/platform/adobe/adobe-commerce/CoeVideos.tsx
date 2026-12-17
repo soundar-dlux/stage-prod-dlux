@@ -15,8 +15,10 @@ const BRAND = {
 export interface VideoItem {
   id: string;
   poster?: string;
+  image?: string;
   title?: string;
   url?: string;
+  video?: string;
 }
 
 interface CoeVideosProps {
@@ -262,11 +264,14 @@ export default function CoeVideos({ initialVideos = [] }: CoeVideosProps) {
 
             {/* Absolute Cards */}
             <div className="relative flex items-center justify-center w-full h-full overflow-visible">
-              {videos.map((video, index) => (
+              {videos.map((video, index) => {
+                const posterSrc = video.image || video.poster;
+                const videoSrc = video.video || video.url;
+                return (
                 <div
-                  key={video.id}
+                  key={video.id || index}
                   id={`coe-card-${index}`}
-                  onClick={() => openVideo(video.url)}
+                  onClick={() => openVideo(videoSrc)}
                   className="absolute w-[220px] sm:w-[250px] h-[300px] sm:h-[340px] cursor-pointer"
                   style={{ transform: "scale(0)", opacity: 0, zIndex: 0 }}
                 >
@@ -277,12 +282,14 @@ export default function CoeVideos({ initialVideos = [] }: CoeVideosProps) {
                       borderColor: `${BRAND.primary}20`,
                     }}
                   >
-                    <img
-                      src={video.poster}
-                      alt={video.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      loading="lazy"
-                    />
+                    {posterSrc && (
+                      <img
+                        src={posterSrc}
+                        alt={video.title || "CoE video thumbnail"}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                    )}
 
                     <div className="absolute inset-0 bg-black/45 group-hover:bg-black/25 transition-all duration-500" />
 
@@ -307,7 +314,8 @@ export default function CoeVideos({ initialVideos = [] }: CoeVideosProps) {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Next Button */}
@@ -355,6 +363,7 @@ export default function CoeVideos({ initialVideos = [] }: CoeVideosProps) {
         isOpen={!!selectedVideo}
         videoUrl={selectedVideo ?? ""}
         onClose={() => setSelectedVideo(null)}
+        linkedinCompact
       />
     </>
   );
